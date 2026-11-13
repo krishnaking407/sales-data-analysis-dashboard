@@ -40,6 +40,17 @@ python visualize.py
 - Derives `revenue = quantity * unit_price * (1 - discount)`
 - Parses `order_date` and derives `order_month` for trend analysis
 
+## Raw vs. cleaned reconciliation
+
+| Stage | Rows | Notes |
+|---|---|---|
+| Raw (`sales_data_raw.csv`) | 2,425 | includes 25 exact duplicate rows and 40 rows with missing `unit_price` |
+| Cleaned (`sales_data_clean.csv`) | 2,400 | 25 duplicate rows dropped; missing prices filled with the per-product median |
+| **Total cleaned revenue** | **₹23,08,638** | sum of `revenue` across all cleaned rows, matches the totals in `reports/summary.md` |
+
+This check is reproducible by running `etl.py` and comparing `len(raw)` to
+`len(clean)` — the ETL script prints both counts on every run.
+
 ## Results
 
 **Monthly revenue**
