@@ -8,8 +8,11 @@ purpose so the ETL step has real cleaning work to do.
 """
 import random
 from datetime import date, timedelta
+from pathlib import Path
 
 import pandas as pd
+
+ROOT = Path(__file__).resolve().parent.parent
 
 random.seed(42)
 
@@ -72,5 +75,7 @@ def build_rows():
 
 if __name__ == "__main__":
     df = pd.DataFrame(build_rows())
-    df.to_csv("data/sales_data_raw.csv", index=False)
+    out = ROOT / "data" / "sales_data_raw.csv"
+    out.parent.mkdir(exist_ok=True)
+    df.to_csv(out, index=False)
     print(f"Wrote {len(df)} rows to data/sales_data_raw.csv")

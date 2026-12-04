@@ -10,8 +10,11 @@ Results are printed and also written to reports/summary.md so they can be
 checked without re-running the script.
 """
 import sqlite3
+from pathlib import Path
 
 import pandas as pd
+
+ROOT = Path(__file__).resolve().parent.parent
 
 QUERIES = {
     "monthly_revenue": """
@@ -42,8 +45,12 @@ QUERIES = {
 }
 
 
-def run_queries(csv_path: str = "data/sales_data_clean.csv") -> dict[str, pd.DataFrame]:
+def run_queries(csv_path=ROOT / "data" / "sales_data_clean.csv") -> dict[str, pd.DataFrame]:
     df = pd.read_csv(csv_path)
+    return run_queries_on(df)
+
+
+def run_queries_on(df: pd.DataFrame) -> dict[str, pd.DataFrame]:
 
     conn = sqlite3.connect(":memory:")
     df.to_sql("sales", conn, index=False)
@@ -53,7 +60,7 @@ def run_queries(csv_path: str = "data/sales_data_clean.csv") -> dict[str, pd.Dat
     return results
 
 
-def write_summary(results: dict[str, pd.DataFrame], path: str = "reports/summary.md") -> None:
+def write_summary(results: dict[str, pd.DataFrame], path=ROOT / "reports" / "summary.md") -> None:
     lines = ["# Sales analysis summary\n"]
     titles = {
         "monthly_revenue": "Monthly revenue",
@@ -66,7 +73,7 @@ def write_summary(results: dict[str, pd.DataFrame], path: str = "reports/summary
         lines.append(results[key].to_markdown(index=False))
         lines.append("")
 
-    with open(path, "w") as f:
+    with open(path, "w", encoding="utf-8") as f:
         f.write("\n".join(lines))
 
 

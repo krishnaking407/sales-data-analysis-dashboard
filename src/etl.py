@@ -9,15 +9,19 @@ Cleaning done here:
   - derive `revenue` = quantity * unit_price * (1 - discount)
   - parse `order_date` into a real date and derive `order_month`
 """
+from pathlib import Path
+
 import pandas as pd
 
+ROOT = Path(__file__).resolve().parent.parent
 
-def load_raw(path: str = "data/sales_data_raw.csv") -> pd.DataFrame:
+
+def load_raw(path=ROOT / "data" / "sales_data_raw.csv") -> pd.DataFrame:
     return pd.read_csv(path)
 
 
 def clean(df: pd.DataFrame) -> pd.DataFrame:
-    df = df.drop_duplicates()
+    df = df.drop_duplicates().copy()
     df["region"] = df["region"].str.title()
 
     df["unit_price"] = df.groupby("product")["unit_price"].transform(
@@ -40,5 +44,5 @@ if __name__ == "__main__":
     cleaned = clean(raw)
     print(f"{len(cleaned)} rows after cleaning ({len(raw) - len(cleaned)} duplicates removed)")
 
-    cleaned.to_csv("data/sales_data_clean.csv", index=False)
+    cleaned.to_csv(ROOT / "data" / "sales_data_clean.csv", index=False)
     print("Wrote data/sales_data_clean.csv")
