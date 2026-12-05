@@ -74,7 +74,7 @@ On this synthetic data:
 
 - **Monthly revenue** peaks in Jan 2024 (₹2.32L) and is lowest in Apr 2024 (₹1.57L).
 - **Top product** is Pen Set (₹2.37L), followed by Monitor (₹2.18L).
-- **Regions** are close: East leads at ₹6.00L and South trails at ₹5.58L.
+- **Regions** are close: East leads at ₹6.01L and South trails at ₹5.58L.
 - **Segments** are nearly even: Corporate ₹7.78L, Consumer ₹7.73L, Home Office ₹7.58L.
 
 These gaps are small because the generator draws prices, quantities and categories uniformly at random. I would not read business meaning into them. The useful result is the pipeline: totals reconcile at every stage and the run is reproducible.
